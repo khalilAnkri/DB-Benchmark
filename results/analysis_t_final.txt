@@ -1,0 +1,100 @@
+t-based analysis, tag 'final', design B, 95% Welch t intervals on log times
+
+Group sizes (warm runs per engine/query/size): [30]; cold: [5]
+
+=== Q1
+ Warm speedup S (geometric means), H1: CI above 1
+  S SF1                         7.59   95% CI [  7.27,   7.91]   t=  97.79  df=  32.1  p=2.6e-41
+  S SF2                         7.76   95% CI [  7.42,   8.11]   t=  93.96  df=  36.0  p=1.1e-44
+  S SF4                         7.58   95% CI [  7.32,   7.85]   t= 116.48  df=  41.1  p=2e-53
+  S SF10                        8.18   95% CI [  7.88,   8.49]   t= 112.97  df=  53.1  p=5.8e-65
+ Change r between sizes (warm), CI containing 1 = no detectable change
+  r1 SF1->SF2                   1.02   95% CI [  0.96,   1.09]   t=   0.73  df=  68.1  p=0.47
+  r2 SF2->SF4                   0.98   95% CI [  0.92,   1.03]   t=  -0.81  df=  71.2  p=0.42
+  r3 SF4->SF10                  1.08   95% CI [  1.03,   1.13]   t=   2.98  df=  93.9  p=0.0036
+ Boundary step vs in-memory steps (H2): CI above 1 = boundary step larger
+  r3 / r1                       1.06   95% CI [  0.98,   1.14]   t=   1.37  df= 146.2  p=0.17
+  r3 / r2                       1.10   95% CI [  1.02,   1.19]   t=   2.61  df= 156.8  p=0.01
+ Cold control: r3 when both engines read from disk
+  cold r3 SF4->SF10             1.13   95% CI [  0.85,   1.49]   t=   0.93  df=  10.3  p=0.37
+ Memory-limit check at SF 4 (same data): S at 4 GB / S at 8 GB
+  S SF4 @4GB                    8.84   95% CI [  7.59,  10.30]   t=  30.59  df=  13.9  p=3.8e-14
+  S(4GB) / S(8GB)               1.17   95% CI [  1.00,   1.36]   t=   2.09  df=  15.6  p=0.053
+ Robustness: median-based S (no interval)
+  median S SF1                       7.76
+  median S SF2                       7.98
+  median S SF4                       7.67
+  median S SF10                      8.33
+
+=== Q6
+ Warm speedup S (geometric means), H1: CI above 1
+  S SF1                         5.25   95% CI [  4.77,   5.76]   t=  35.19  df=  56.5  p=4e-40
+  S SF2                         6.20   95% CI [  5.72,   6.72]   t=  45.76  df=  43.4  p=2.4e-38
+  S SF4                         5.98   95% CI [  5.61,   6.37]   t=  57.17  df=  43.6  p=1.3e-42
+  S SF10                       13.48   95% CI [ 12.39,  14.67]   t=  61.92  df=  45.7  p=9.6e-46
+ Change r between sizes (warm), CI containing 1 = no detectable change
+  r1 SF1->SF2                   1.18   95% CI [  1.05,   1.34]   t=   2.71  df=  99.8  p=0.0079
+  r2 SF2->SF4                   0.96   95% CI [  0.87,   1.07]   t=  -0.72  df=  82.2  p=0.47
+  r3 SF4->SF10                  2.25   95% CI [  2.03,   2.50]   t=  15.53  df=  83.5  p=2.4e-26
+ Boundary step vs in-memory steps (H2): CI above 1 = boundary step larger
+  r3 / r1                       1.91   95% CI [  1.63,   2.24]   t=   7.98  df= 182.3  p=1.6e-13
+  r3 / r2                       2.34   95% CI [  2.03,   2.70]   t=  11.66  df= 165.6  p=2.6e-23
+ Cold control: r3 when both engines read from disk
+  cold r3 SF4->SF10             1.18   95% CI [  0.68,   2.04]   t=   0.72  df=   5.7  p=0.5
+ Memory-limit check at SF 4 (same data): S at 4 GB / S at 8 GB
+  S SF4 @4GB                   11.74   95% CI [ 10.16,  13.55]   t=  37.30  df=  11.9  p=1e-13
+  S(4GB) / S(8GB)               1.96   95% CI [  1.68,   2.29]   t=   9.23  df=  17.6  p=3.6e-08
+ Robustness: median-based S (no interval)
+  median S SF1                       5.37
+  median S SF2                       6.39
+  median S SF4                       5.96
+  median S SF10                     14.10
+
+=== Q12
+ Warm speedup S (geometric means), H1: CI above 1
+  S SF1                         4.80   95% CI [  4.46,   5.17]   t=  43.00  df=  55.0  p=5.2e-44
+  S SF2                         5.36   95% CI [  4.98,   5.78]   t=  45.17  df=  48.3  p=3.5e-41
+  S SF4                         5.59   95% CI [  5.32,   5.87]   t=  72.05  df=  34.2  p=6.1e-39
+  S SF10                       10.49   95% CI [  9.97,  11.05]   t=  92.04  df=  46.9  p=1.3e-54
+ Change r between sizes (warm), CI containing 1 = no detectable change
+  r1 SF1->SF2                   1.12   95% CI [  1.01,   1.24]   t=   2.12  df= 102.6  p=0.036
+  r2 SF2->SF4                   1.04   95% CI [  0.95,   1.14]   t=   0.93  df=  77.7  p=0.35
+  r3 SF4->SF10                  1.88   95% CI [  1.75,   2.01]   t=  18.02  df=  80.4  p=5.7e-30
+ Boundary step vs in-memory steps (H2): CI above 1 = boundary step larger
+  r3 / r1                       1.68   95% CI [  1.49,   1.90]   t=   8.28  df= 171.5  p=3.3e-14
+  r3 / r2                       1.80   95% CI [  1.61,   2.01]   t=  10.45  df= 149.0  p=1.6e-19
+ Cold control: r3 when both engines read from disk
+  cold r3 SF4->SF10             1.00   95% CI [  0.80,   1.26]   t=   0.03  df=  11.5  p=0.98
+ Memory-limit check at SF 4 (same data): S at 4 GB / S at 8 GB
+  S SF4 @4GB                    9.49   95% CI [  8.53,  10.55]   t=  45.90  df=  12.9  p=1.2e-15
+  S(4GB) / S(8GB)               1.70   95% CI [  1.52,   1.90]   t=   9.71  df=  19.3  p=7.4e-09
+ Robustness: median-based S (no interval)
+  median S SF1                       4.77
+  median S SF2                       5.59
+  median S SF4                       5.78
+  median S SF10                     10.91
+
+=== Q14
+ Warm speedup S (geometric means), H1: CI above 1
+  S SF1                         4.62   95% CI [  4.27,   5.01]   t=  38.72  df=  57.5  p=7.1e-43
+  S SF2                         5.56   95% CI [  5.23,   5.91]   t=  56.55  df=  42.7  p=9.3e-42
+  S SF4                         5.84   95% CI [  5.52,   6.18]   t=  62.85  df=  47.7  p=1.7e-47
+  S SF10                       12.16   95% CI [ 11.43,  12.93]   t=  81.23  df=  51.6  p=3.9e-56
+ Change r between sizes (warm), CI containing 1 = no detectable change
+  r1 SF1->SF2                   1.20   95% CI [  1.09,   1.33]   t=   3.69  df=  98.9  p=0.00037
+  r2 SF2->SF4                   1.05   95% CI [  0.97,   1.14]   t=   1.19  df=  88.8  p=0.24
+  r3 SF4->SF10                  2.08   95% CI [  1.92,   2.26]   t=  17.62  df=  99.0  p=2.7e-32
+ Boundary step vs in-memory steps (H2): CI above 1 = boundary step larger
+  r3 / r1                       1.73   95% CI [  1.53,   1.97]   t=   8.47  df= 191.8  p=6.3e-15
+  r3 / r2                       1.98   95% CI [  1.77,   2.23]   t=  11.67  df= 187.4  p=5.4e-24
+ Cold control: r3 when both engines read from disk
+  cold r3 SF4->SF10             0.96   95% CI [  0.78,   1.18]   t=  -0.46  df=  13.9  p=0.65
+ Memory-limit check at SF 4 (same data): S at 4 GB / S at 8 GB
+  S SF4 @4GB                   14.10   95% CI [ 12.91,  15.41]   t=  62.87  df=  17.3  p=6.6e-22
+  S(4GB) / S(8GB)               2.42   95% CI [  2.18,   2.68]   t=  17.44  df=  33.8  p=1.9e-18
+ Robustness: median-based S (no interval)
+  median S SF1                       4.49
+  median S SF2                       5.49
+  median S SF4                       5.89
+  median S SF10                     12.17
+

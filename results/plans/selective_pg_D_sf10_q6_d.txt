@@ -1,0 +1,18 @@
+Aggregate  (cost=25620.58..25620.59 rows=1 width=32) (actual time=6.726..6.727 rows=1.00 loops=1)
+  Buffers: shared hit=544
+  ->  Bitmap Heap Scan on lineitem  (cost=28.89..25606.75 rows=2765 width=12) (actual time=1.382..5.939 rows=3131.00 loops=1)
+        Recheck Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1994-01-02'::date))
+        Rows Removed by Index Recheck: 6147
+        Filter: ((l_discount >= 0.05) AND (l_discount <= 0.07) AND (l_quantity < '24'::numeric))
+        Rows Removed by Filter: 21864
+        Heap Blocks: lossy=512
+        Buffers: shared hit=544
+        ->  Bitmap Index Scan on lineitem_shipdate_brin  (cost=0.00..28.20 rows=23369 width=0) (actual time=1.062..1.063 rows=5120.00 loops=1)
+              Index Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1994-01-02'::date))
+              Index Searches: 1
+              Buffers: shared hit=32
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.443 ms
+Execution Time: 6.752 ms

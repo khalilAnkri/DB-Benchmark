@@ -1,0 +1,36 @@
+Finalize GroupAggregate  (cost=608263.57..608267.74 rows=7 width=21) (actual time=1419.794..1433.609 rows=2.00 loops=1)
+  Group Key: lineitem.l_shipmode
+  Buffers: shared hit=252395 read=183657
+  ->  Gather Merge  (cost=608263.57..608267.50 rows=22 width=21) (actual time=1419.435..1433.573 rows=8.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=252395 read=183657
+        ->  Partial GroupAggregate  (cost=607263.53..607264.88 rows=7 width=21) (actual time=1401.400..1401.646 rows=2.00 loops=4)
+              Group Key: lineitem.l_shipmode
+              Buffers: shared hit=252395 read=183657
+              ->  Sort  (cost=607263.53..607263.75 rows=85 width=14) (actual time=1401.128..1401.235 rows=2614.50 loops=4)
+                    Sort Key: lineitem.l_shipmode
+                    Sort Method: quicksort  Memory: 197kB
+                    Buffers: shared hit=252395 read=183657
+                    Worker 0:  Sort Method: quicksort  Memory: 175kB
+                    Worker 1:  Sort Method: quicksort  Memory: 177kB
+                    Worker 2:  Sort Method: quicksort  Memory: 180kB
+                    ->  Nested Loop  (cost=0.43..607260.81 rows=85 width=14) (actual time=341.165..1399.432 rows=2614.50 loops=4)
+                          Buffers: shared hit=252371 read=183657
+                          ->  Parallel Seq Scan on lineitem  (cost=0.00..607036.27 rows=85 width=9) (actual time=341.025..1344.800 rows=2614.50 loops=4)
+                                Filter: (((l_shipmode)::text = ANY ('{MAIL,SHIP}'::text[])) AND (l_commitdate < l_receiptdate) AND (l_shipdate < l_commitdate) AND (l_receiptdate >= '1994-01-01'::date) AND (l_receiptdate < '1994-02-01'::date) AND (l_shipdate >= '1993-12-02'::date) AND (l_shipdate < '1994-02-01'::date))
+                                Rows Removed by Filter: 5996536
+                                Buffers: shared hit=227222 read=166971
+                          ->  Index Scan using orders_pkey on orders  (cost=0.43..2.64 rows=1 width=13) (actual time=0.019..0.019 rows=1.00 loops=10458)
+                                Index Cond: (o_orderkey = lineitem.l_orderkey)
+                                Index Searches: 10458
+                                Buffers: shared hit=25149 read=16686
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning:
+  Buffers: shared hit=6 read=10
+Planning Time: 0.254 ms
+JIT:
+  Functions: 55
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 3.640 ms (Deform 1.693 ms), Inlining 339.827 ms, Optimization 626.221 ms, Emission 385.606 ms, Total 1355.293 ms
+Execution Time: 1434.726 ms

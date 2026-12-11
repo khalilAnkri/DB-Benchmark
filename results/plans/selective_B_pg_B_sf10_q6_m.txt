@@ -1,0 +1,19 @@
+Finalize Aggregate  (cost=1421940.49..1421940.50 rows=1 width=32) (actual time=3810.063..3860.990 rows=1.00 loops=1)
+  Buffers: shared hit=191815 read=793601
+  ->  Gather  (cost=1421940.17..1421940.48 rows=3 width=32) (actual time=3781.594..3860.910 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=191815 read=793601
+        ->  Partial Aggregate  (cost=1420940.17..1420940.18 rows=1 width=32) (actual time=3765.336..3767.829 rows=1.00 loops=4)
+              Buffers: shared hit=191815 read=793601
+              ->  Parallel Seq Scan on lineitem  (cost=0.00..1420787.40 rows=30553 width=12) (actual time=221.334..3751.642 rows=24268.50 loops=4)
+                    Filter: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1994-02-01'::date) AND (l_discount >= 0.05) AND (l_discount <= 0.07) AND (l_quantity < '24'::numeric))
+                    Rows Removed by Filter: 14972244
+                    Buffers: shared hit=191815 read=793601
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning Time: 0.100 ms
+JIT:
+  Functions: 22
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.732 ms (Deform 1.029 ms), Inlining 416.140 ms, Optimization 291.278 ms, Emission 176.545 ms, Total 886.694 ms
+Execution Time: 3861.779 ms

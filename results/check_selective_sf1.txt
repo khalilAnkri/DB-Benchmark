@@ -1,0 +1,27 @@
+Selective variants, SF 4, designs ['B', 'D'], tolerance 1e-06
+
+query    rows  PG = CH    B = D      note
+q1_m        1  ok         ok         
+        PG: [('N', 'O', Decimal('1967309.00'), Decimal('2950551368.13'), Decimal('2803469770.7829'), Decimal('2915572869.380370'), Decimal('25.5044207633271106'), Decimal('38251.288219897324'), Decimal('0.04993738332296204107'), 77136)]
+q1_w        1  ok         ok         
+        PG: [('N', 'O', Decimal('440722.00'), Decimal('659918297.10'), Decimal('627295963.2050'), Decimal('652517877.072966'), Decimal('25.5254256921116645'), Decimal('38220.682097764392'), Decimal('0.04960152901656434611'), 17266)]
+q1_d        1  ok         ok         
+        PG: [('N', 'O', Decimal('63051.00'), Decimal('94284179.54'), Decimal('89529050.0913'), Decimal('93145110.645886'), Decimal('25.6826883910386965'), Decimal('38404.961116089613'), Decimal('0.05041140529531568228'), 2455)]
+q6_m        1  ok         ok         
+        PG: [(Decimal('10297389.9128'),)]
+q6_w        1  ok         ok         
+        PG: [(Decimal('2310393.6744'),)]
+q6_d        1  ok         ok         
+        PG: [(Decimal('323017.1252'),)]
+q12_m       2  ok         ok         
+        PG: [('MAIL', 490, 833), ('SHIP', 516, 827)]
+q12_w       2  ok         ok         
+        PG: [('MAIL', 98, 201), ('SHIP', 121, 195)]
+q12_d       2  ok         ok         
+        PG: [('MAIL', 16, 35), ('SHIP', 14, 24)]
+q14_w       1  ok         ok         
+        PG: [(Decimal('16.3796660828317980'),)]
+q14_d       1  ok         ok         
+        PG: [(Decimal('16.3140535788100985'),)]
+
+ALL CHECKS PASSED

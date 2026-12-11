@@ -1,0 +1,19 @@
+Finalize Aggregate  (cost=24154.23..24154.24 rows=1 width=32) (actual time=57.234..61.243 rows=1.00 loops=1)
+  Buffers: shared hit=13959
+  ->  Gather  (cost=24153.90..24154.21 rows=3 width=32) (actual time=57.031..61.217 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=13959
+        ->  Partial Aggregate  (cost=23153.90..23153.91 rows=1 width=32) (actual time=54.581..54.581 rows=1.00 loops=4)
+              Buffers: shared hit=13959
+              ->  Parallel Index Scan using lineitem_shipdate_btree on lineitem  (cost=0.56..23011.81 rows=28418 width=12) (actual time=0.025..49.630 rows=24268.50 loops=4)
+                    Index Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1994-02-01'::date))
+                    Filter: ((l_discount >= 0.05) AND (l_discount <= 0.07) AND (l_quantity < '24'::numeric))
+                    Rows Removed by Filter: 168494
+                    Index Searches: 1
+                    Buffers: shared hit=13959
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.093 ms
+Execution Time: 61.275 ms

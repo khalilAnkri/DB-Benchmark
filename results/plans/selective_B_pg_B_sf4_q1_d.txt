@@ -1,0 +1,28 @@
+Finalize GroupAggregate  (cost=511488.34..511621.05 rows=6 width=236) (actual time=890.521..907.690 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=235401 read=158897
+  ->  Gather Merge  (cost=511488.34..511620.27 rows=19 width=236) (actual time=890.494..907.663 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=235401 read=158897
+        ->  Partial GroupAggregate  (cost=510488.30..510617.99 rows=6 width=236) (actual time=868.849..868.850 rows=1.00 loops=4)
+              Group Key: l_returnflag, l_linestatus
+              Buffers: shared hit=235401 read=158897
+              ->  Sort  (cost=510488.30..510496.93 rows=3455 width=25) (actual time=865.849..866.033 rows=2488.25 loops=4)
+                    Sort Key: l_returnflag, l_linestatus
+                    Sort Method: quicksort  Memory: 231kB
+                    Buffers: shared hit=235401 read=158897
+                    Worker 0:  Sort Method: quicksort  Memory: 209kB
+                    Worker 1:  Sort Method: quicksort  Memory: 208kB
+                    Worker 2:  Sort Method: quicksort  Memory: 201kB
+                    ->  Parallel Seq Scan on lineitem  (cost=0.00..510285.24 rows=3455 width=25) (actual time=237.048..863.943 rows=2488.25 loops=4)
+                          Filter: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-01-02'::date))
+                          Rows Removed by Filter: 5996663
+                          Buffers: shared hit=235287 read=158897
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning Time: 0.150 ms
+JIT:
+  Functions: 39
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 7.545 ms (Deform 2.376 ms), Inlining 299.892 ms, Optimization 377.874 ms, Emission 266.304 ms, Total 951.615 ms
+Execution Time: 909.263 ms

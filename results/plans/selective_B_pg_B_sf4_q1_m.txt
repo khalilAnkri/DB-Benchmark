@@ -1,0 +1,32 @@
+Finalize GroupAggregate  (cost=514904.07..514907.10 rows=6 width=236) (actual time=1183.375..1203.387 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=233007 read=161201
+  ->  Gather Merge  (cost=514904.07..514906.32 rows=19 width=236) (actual time=1183.319..1203.333 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=233007 read=161201
+        ->  Sort  (cost=513904.03..513904.05 rows=6 width=236) (actual time=1160.030..1160.032 rows=1.00 loops=4)
+              Sort Key: l_returnflag, l_linestatus
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=233007 read=161201
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              Worker 2:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=513903.82..513903.95 rows=6 width=236) (actual time=1159.993..1159.994 rows=1.00 loops=4)
+                    Group Key: l_returnflag, l_linestatus
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=232983 read=161201
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    Worker 2:  Batches: 1  Memory Usage: 32kB
+                    ->  Parallel Seq Scan on lineitem  (cost=0.00..510285.24 rows=103388 width=25) (actual time=384.600..1066.732 rows=77175.75 loops=4)
+                          Filter: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))
+                          Rows Removed by Filter: 5921975
+                          Buffers: shared hit=232983 read=161201
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning Time: 0.110 ms
+JIT:
+  Functions: 47
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 5.031 ms (Deform 1.997 ms), Inlining 350.316 ms, Optimization 716.389 ms, Emission 470.996 ms, Total 1542.734 ms
+Execution Time: 1204.619 ms

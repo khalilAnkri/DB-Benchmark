@@ -1,0 +1,42 @@
+Finalize GroupAggregate  (cost=613901.86..613904.89 rows=6 width=236) (actual time=466.442..473.279 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=12916
+  ->  Gather Merge  (cost=613901.86..613904.11 rows=19 width=236) (actual time=466.421..473.259 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=12916
+        ->  Sort  (cost=612901.82..612901.84 rows=6 width=236) (actual time=448.704..448.705 rows=1.00 loops=4)
+              Sort Key: l_returnflag, l_linestatus
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=12916
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              Worker 2:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=612901.61..612901.75 rows=6 width=236) (actual time=448.675..448.676 rows=1.00 loops=4)
+                    Group Key: l_returnflag, l_linestatus
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=12892
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    Worker 2:  Batches: 1  Memory Usage: 32kB
+                    ->  Parallel Bitmap Heap Scan on lineitem  (cost=239.51..603508.77 rows=268367 width=25) (actual time=256.376..285.324 rows=192968.75 loops=4)
+                          Recheck Cond: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))
+                          Rows Removed by Index Recheck: 1796
+                          Heap Blocks: lossy=3885
+                          Buffers: shared hit=12892
+                          Worker 0:  Heap Blocks: lossy=3654
+                          Worker 1:  Heap Blocks: lossy=2600
+                          Worker 2:  Heap Blocks: lossy=2661
+                          ->  Bitmap Index Scan on lineitem_shipdate_brin  (cost=0.00..31.52 rows=833510 width=0) (actual time=2.018..2.018 rows=128000.00 loops=1)
+                                Index Cond: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))
+                                Index Searches: 1
+                                Buffers: shared hit=32
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.121 ms
+JIT:
+  Functions: 47
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 4.851 ms (Deform 1.999 ms), Inlining 276.292 ms, Optimization 452.882 ms, Emission 293.432 ms, Total 1027.458 ms
+Execution Time: 474.492 ms

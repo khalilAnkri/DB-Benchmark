@@ -1,0 +1,46 @@
+Finalize GroupAggregate  (cost=895650.45..895656.37 rows=7 width=21) (actual time=414.562..428.498 rows=2.00 loops=1)
+  Group Key: lineitem.l_shipmode
+  Buffers: shared hit=130196
+  ->  Gather Merge  (cost=895650.45..895656.13 rows=22 width=21) (actual time=413.793..428.477 rows=8.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=130196
+        ->  Partial GroupAggregate  (cost=894650.41..894653.51 rows=7 width=21) (actual time=398.106..398.891 rows=2.00 loops=4)
+              Group Key: lineitem.l_shipmode
+              Buffers: shared hit=130196
+              ->  Sort  (cost=894650.41..894650.91 rows=202 width=14) (actual time=396.874..397.235 rows=6561.25 loops=4)
+                    Sort Key: lineitem.l_shipmode
+                    Sort Method: quicksort  Memory: 459kB
+                    Buffers: shared hit=130196
+                    Worker 0:  Sort Method: quicksort  Memory: 429kB
+                    Worker 1:  Sort Method: quicksort  Memory: 438kB
+                    Worker 2:  Sort Method: quicksort  Memory: 210kB
+                    ->  Nested Loop  (cost=35.16..894642.67 rows=202 width=14) (actual time=297.140..395.474 rows=6561.25 loops=4)
+                          Buffers: shared hit=130172
+                          ->  Parallel Bitmap Heap Scan on lineitem  (cost=34.72..894108.29 rows=202 width=9) (actual time=297.090..364.597 rows=6561.25 loops=4)
+                                Recheck Cond: ((l_shipdate >= '1993-12-02'::date) AND (l_shipdate < '1994-02-01'::date))
+                                Rows Removed by Index Recheck: 2232
+                                Filter: (((l_shipmode)::text = ANY ('{MAIL,SHIP}'::text[])) AND (l_commitdate < l_receiptdate) AND (l_shipdate < l_commitdate) AND (l_receiptdate >= '1994-01-01'::date) AND (l_receiptdate < '1994-02-01'::date))
+                                Rows Removed by Filter: 372932
+                                Heap Blocks: lossy=7076
+                                Buffers: shared hit=25189
+                                Worker 0:  Heap Blocks: lossy=6637
+                                Worker 1:  Heap Blocks: lossy=7667
+                                Worker 2:  Heap Blocks: lossy=3708
+                                ->  Bitmap Index Scan on lineitem_shipdate_brin  (cost=0.00..34.56 rows=1573542 width=0) (actual time=1.624..1.624 rows=250880.00 loops=1)
+                                      Index Cond: ((l_shipdate >= '1993-12-02'::date) AND (l_shipdate < '1994-02-01'::date))
+                                      Index Searches: 1
+                                      Buffers: shared hit=32
+                          ->  Index Scan using orders_pkey on orders  (cost=0.43..2.65 rows=1 width=13) (actual time=0.004..0.004 rows=1.00 loops=26245)
+                                Index Cond: (o_orderkey = lineitem.l_orderkey)
+                                Index Searches: 26245
+                                Buffers: shared hit=104983
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=19
+Planning Time: 0.224 ms
+JIT:
+  Functions: 63
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 3.913 ms (Deform 1.909 ms), Inlining 246.754 ms, Optimization 561.356 ms, Emission 377.107 ms, Total 1189.131 ms
+Execution Time: 429.838 ms

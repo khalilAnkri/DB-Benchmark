@@ -1,0 +1,28 @@
+Finalize GroupAggregate  (cost=1277200.89..1277513.71 rows=6 width=236) (actual time=4516.776..4541.117 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=190777 read=794753
+  ->  Gather Merge  (cost=1277200.89..1277512.93 rows=19 width=236) (actual time=4516.740..4541.081 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=190777 read=794753
+        ->  Partial GroupAggregate  (cost=1276200.85..1276510.66 rows=6 width=236) (actual time=4472.095..4472.096 rows=1.00 loops=4)
+              Group Key: l_returnflag, l_linestatus
+              Buffers: shared hit=190777 read=794753
+              ->  Sort  (cost=1276200.85..1276221.49 rows=8258 width=25) (actual time=4465.570..4465.929 rows=6183.50 loops=4)
+                    Sort Key: l_returnflag, l_linestatus
+                    Sort Method: quicksort  Memory: 501kB
+                    Buffers: shared hit=190777 read=794753
+                    Worker 0:  Sort Method: quicksort  Memory: 478kB
+                    Worker 1:  Sort Method: quicksort  Memory: 472kB
+                    Worker 2:  Sort Method: quicksort  Memory: 469kB
+                    ->  Parallel Seq Scan on lineitem  (cost=0.00..1275663.60 rows=8258 width=25) (actual time=261.788..4456.662 rows=6183.50 loops=4)
+                          Filter: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-01-02'::date))
+                          Rows Removed by Filter: 14990330
+                          Buffers: shared hit=190663 read=794753
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning Time: 0.152 ms
+JIT:
+  Functions: 39
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 5.361 ms (Deform 1.586 ms), Inlining 325.957 ms, Optimization 419.996 ms, Emission 293.366 ms, Total 1044.680 ms
+Execution Time: 4543.368 ms

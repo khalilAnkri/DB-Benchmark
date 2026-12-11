@@ -1,0 +1,30 @@
+Finalize GroupAggregate  (cost=33443.15..33446.18 rows=6 width=236) (actual time=245.360..249.832 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=14000
+  ->  Gather Merge  (cost=33443.15..33445.40 rows=19 width=236) (actual time=245.342..249.813 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=14000
+        ->  Sort  (cost=32443.11..32443.13 rows=6 width=236) (actual time=241.850..241.851 rows=1.00 loops=4)
+              Sort Key: l_returnflag, l_linestatus
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=14000
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              Worker 2:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=32442.90..32443.03 rows=6 width=236) (actual time=241.826..241.827 rows=1.00 loops=4)
+                    Group Key: l_returnflag, l_linestatus
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=13976
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    Worker 2:  Batches: 1  Memory Usage: 32kB
+                    ->  Parallel Index Scan using lineitem_shipdate_btree on lineitem  (cost=0.56..23697.76 rows=249861 width=25) (actual time=0.023..41.731 rows=192968.75 loops=4)
+                          Index Cond: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))
+                          Index Searches: 1
+                          Buffers: shared hit=13976
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.123 ms
+Execution Time: 249.881 ms

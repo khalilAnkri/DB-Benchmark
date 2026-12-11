@@ -1,0 +1,28 @@
+Finalize GroupAggregate  (cost=1281235.87..1283406.78 rows=6 width=236) (actual time=3981.854..4064.677 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=189625 read=795905
+  ->  Gather Merge  (cost=1281235.87..1283406.00 rows=19 width=236) (actual time=3981.806..4064.630 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=189625 read=795905
+        ->  Partial GroupAggregate  (cost=1280235.83..1282403.73 rows=6 width=236) (actual time=3962.468..3963.262 rows=1.00 loops=4)
+              Group Key: l_returnflag, l_linestatus
+              Buffers: shared hit=189625 read=795905
+              ->  Sort  (cost=1280235.83..1280380.35 rows=57807 width=25) (actual time=3922.585..3925.878 rows=43548.00 loops=4)
+                    Sort Key: l_returnflag, l_linestatus
+                    Sort Method: quicksort  Memory: 3705kB
+                    Buffers: shared hit=189625 read=795905
+                    Worker 0:  Sort Method: quicksort  Memory: 3493kB
+                    Worker 1:  Sort Method: quicksort  Memory: 3465kB
+                    Worker 2:  Sort Method: quicksort  Memory: 3588kB
+                    ->  Parallel Seq Scan on lineitem  (cost=0.00..1275663.60 rows=57807 width=25) (actual time=296.883..3885.771 rows=43548.00 loops=4)
+                          Filter: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-01-08'::date))
+                          Rows Removed by Filter: 14952965
+                          Buffers: shared hit=189511 read=795905
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning Time: 0.117 ms
+JIT:
+  Functions: 39
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 3.519 ms (Deform 1.293 ms), Inlining 348.296 ms, Optimization 488.587 ms, Emission 350.253 ms, Total 1190.654 ms
+Execution Time: 4066.214 ms

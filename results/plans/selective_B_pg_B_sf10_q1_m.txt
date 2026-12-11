@@ -1,0 +1,32 @@
+Finalize GroupAggregate  (cost=1285623.99..1285627.02 rows=6 width=236) (actual time=4978.904..4999.251 rows=1.00 loops=1)
+  Group Key: l_returnflag, l_linestatus
+  Buffers: shared hit=188383 read=797057
+  ->  Gather Merge  (cost=1285623.99..1285626.24 rows=19 width=236) (actual time=4978.644..4999.190 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=188383 read=797057
+        ->  Sort  (cost=1284623.95..1284623.97 rows=6 width=236) (actual time=4936.393..4936.394 rows=1.00 loops=4)
+              Sort Key: l_returnflag, l_linestatus
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=188383 read=797057
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              Worker 2:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=1284623.74..1284623.88 rows=6 width=236) (actual time=4935.890..4935.892 rows=1.00 loops=4)
+                    Group Key: l_returnflag, l_linestatus
+                    Batches: 1  Memory Usage: 32kB
+                    Buffers: shared hit=188359 read=797057
+                    Worker 0:  Batches: 1  Memory Usage: 32kB
+                    Worker 1:  Batches: 1  Memory Usage: 32kB
+                    Worker 2:  Batches: 1  Memory Usage: 32kB
+                    ->  Parallel Seq Scan on lineitem  (cost=0.00..1275663.60 rows=256004 width=25) (actual time=276.345..4695.495 rows=192968.75 loops=4)
+                          Filter: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-02-01'::date))
+                          Rows Removed by Filter: 14803544
+                          Buffers: shared hit=188359 read=797057
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'b'
+Planning Time: 0.162 ms
+JIT:
+  Functions: 47
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 5.331 ms (Deform 1.887 ms), Inlining 295.000 ms, Optimization 493.336 ms, Emission 316.519 ms, Total 1110.186 ms
+Execution Time: 5001.213 ms

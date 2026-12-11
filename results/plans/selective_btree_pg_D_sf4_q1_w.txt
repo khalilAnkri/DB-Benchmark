@@ -1,0 +1,17 @@
+Sort  (cost=4711.62..4711.63 rows=6 width=236) (actual time=62.494..62.495 rows=1.00 loops=1)
+  Sort Key: l_returnflag, l_linestatus
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=1204
+  ->  HashAggregate  (cost=4711.37..4711.54 rows=6 width=236) (actual time=62.487..62.488 rows=1.00 loops=1)
+        Group Key: l_returnflag, l_linestatus
+        Batches: 1  Memory Usage: 32kB
+        Buffers: shared hit=1204
+        ->  Index Scan using lineitem_shipdate_btree on lineitem  (cost=0.44..2433.68 rows=65077 width=25) (actual time=0.030..9.054 rows=69503.00 loops=1)
+              Index Cond: ((l_shipdate >= '1996-01-01'::date) AND (l_shipdate < '1996-01-08'::date))
+              Index Searches: 1
+              Buffers: shared hit=1204
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.215 ms
+Execution Time: 62.550 ms

@@ -1,0 +1,31 @@
+Finalize Aggregate  (cost=602654.14..602654.15 rows=1 width=32) (actual time=224.194..229.840 rows=1.00 loops=1)
+  Buffers: shared hit=12892
+  ->  Gather  (cost=602653.81..602654.12 rows=3 width=32) (actual time=223.867..229.806 rows=4.00 loops=1)
+        Workers Planned: 3
+        Workers Launched: 3
+        Buffers: shared hit=12892
+        ->  Partial Aggregate  (cost=601653.81..601653.82 rows=1 width=32) (actual time=207.266..207.267 rows=1.00 loops=4)
+              Buffers: shared hit=12892
+              ->  Parallel Bitmap Heap Scan on lineitem  (cost=57.18..601488.06 rows=33150 width=12) (actual time=161.459..201.988 rows=24268.50 loops=4)
+                    Recheck Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1994-02-01'::date))
+                    Rows Removed by Index Recheck: 2001
+                    Filter: ((l_discount >= 0.05) AND (l_discount <= 0.07) AND (l_quantity < '24'::numeric))
+                    Rows Removed by Filter: 168494
+                    Heap Blocks: lossy=5733
+                    Buffers: shared hit=12892
+                    Worker 0:  Heap Blocks: lossy=2112
+                    Worker 1:  Heap Blocks: lossy=2616
+                    Worker 2:  Heap Blocks: lossy=2339
+                    ->  Bitmap Index Scan on lineitem_shipdate_brin  (cost=0.00..31.49 rows=825720 width=0) (actual time=1.549..1.550 rows=128000.00 loops=1)
+                          Index Cond: ((l_shipdate >= '1994-01-01'::date) AND (l_shipdate < '1994-02-01'::date))
+                          Index Searches: 1
+                          Buffers: shared hit=32
+Settings: effective_cache_size = '6GB', work_mem = '256MB', max_parallel_workers_per_gather = '3', max_parallel_workers = '4', random_page_cost = '1.1', search_path = 'd,b'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.084 ms
+JIT:
+  Functions: 30
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 2.659 ms (Deform 1.254 ms), Inlining 216.206 ms, Optimization 247.856 ms, Emission 179.524 ms, Total 646.245 ms
+Execution Time: 230.649 ms
